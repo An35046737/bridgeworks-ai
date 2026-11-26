@@ -707,5 +707,186 @@ if (mentorForm) {
 
 
 // ==========================================
+// 12. PROFESSIONAL CV GENERATOR
+// ==========================================
+
+const generateCVButton = document.getElementById("generate-cv");
+const cvOutput = document.getElementById("cv-output");
+const cvMessage = document.getElementById("cv-message");
+const printCVButton = document.getElementById("print-cv");
+
+if (generateCVButton) {
+
+    generateCVButton.addEventListener("click", function() {
+
+        const profile = loadProfile();
+
+        if (!profile) {
+            cvMessage.textContent =
+                "Please create and save your Skills Passport first.";
+            return;
+        }
+
+        cvOutput.innerHTML = "";
+
+        const cv = document.createElement("div");
+        cv.className = "professional-cv";
+        cv.id = "professional-cv";
+
+        const name = document.createElement("h1");
+        name.textContent = profile.name;
+
+        const profession = document.createElement("h2");
+        profession.textContent = profile.profession;
+
+        const contactNote = document.createElement("p");
+        contactNote.textContent =
+            "Professional profile generated with BridgeWorks AI";
+
+        const summaryHeading = document.createElement("h3");
+        summaryHeading.textContent = "Professional Summary";
+
+        const summary = document.createElement("p");
+        summary.textContent =
+            profile.name + " is a professional in " +
+            profile.profession +
+            " with educational qualifications and experience. " +
+            "Their background includes " +
+            profile.experience + ".";
+
+        const educationHeading = document.createElement("h3");
+        educationHeading.textContent = "Education";
+
+        const education = document.createElement("p");
+        education.textContent = profile.education ||
+            "Education details not provided.";
+
+        const skillsHeading = document.createElement("h3");
+        skillsHeading.textContent = "Professional Skills";
+
+        const skillsList = document.createElement("ul");
+
+        const skills = profile.skills
+            .split(",")
+            .map(skill => skill.trim())
+            .filter(Boolean);
+
+        skills.forEach(skill => {
+            const item = document.createElement("li");
+            item.textContent = skill;
+            skillsList.appendChild(item);
+        });
+
+        const experienceHeading = document.createElement("h3");
+        experienceHeading.textContent = "Work Experience";
+
+        const experience = document.createElement("p");
+        experience.textContent = profile.experience ||
+            "Experience details not provided.";
+
+        const footer = document.createElement("p");
+        footer.textContent =
+            "Created using BridgeWorks AI Professional CV Generator.";
+
+        cv.append(
+            name,
+            profession,
+            contactNote,
+            summaryHeading,
+            summary,
+            educationHeading,
+            education,
+            skillsHeading,
+            skillsList,
+            experienceHeading,
+            experience,
+            footer
+        );
+
+        cvOutput.appendChild(cv);
+
+        cvMessage.textContent =
+            "Your professional CV has been generated successfully!";
+
+        printCVButton.style.display = "inline-block";
+    });
+}
+
+
+// ==========================================
+// 13. PRINT OR SAVE CV AS PDF
+// ==========================================
+
+if (printCVButton) {
+
+    printCVButton.addEventListener("click", function() {
+
+        const cv = document.getElementById("professional-cv");
+
+        if (!cv) {
+            cvMessage.textContent =
+                "Please generate your CV first.";
+            return;
+        }
+
+        const printWindow = window.open("", "_blank");
+
+        if (!printWindow) {
+            cvMessage.textContent =
+                "Please allow pop-ups in your browser to print your CV.";
+            return;
+        }
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Professional CV</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 40px;
+                        color: #222;
+                        line-height: 1.6;
+                    }
+
+                    h1 {
+                        color: #12304a;
+                        font-size: 30px;
+                    }
+
+                    h2 {
+                        color: #168b82;
+                    }
+
+                    h3 {
+                        color: #12304a;
+                        border-bottom: 1px solid #ccc;
+                        padding-bottom: 5px;
+                    }
+
+                    @media print {
+                        body {
+                            margin: 20px;
+                        }
+                    }
+                </style>
+            </head>
+            <body>
+                ${cv.outerHTML}
+                <script>
+                    window.onload = function() {
+                        window.print();
+                    };
+                <\/script>
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+    });
+}
+
+// ==========================================
 // END OF BRIDGEWORKS AI APPLICATION
 // ==========================================

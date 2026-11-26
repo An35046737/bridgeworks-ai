@@ -676,3 +676,85 @@ body {
         padding: 45px 0;
     }
 }
+
+/* ==========================================
+   BRIDGEWORKS AI - PROFESSIONAL CV GENERATOR
+========================================== */
+
+#cv-generator {
+    background: #f4f8fb;
+}
+
+#cv-generator .feature-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+#cv-generator button {
+    background: #168b82;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 12px 8px 12px 0;
+}
+
+#cv-generator button:hover {
+    background: #116e67;
+}
+
+#cv-message {
+    margin: 15px 0;
+    color: #168b82;
+    font-weight: 600;
+}
+
+.professional-cv {
+    background: white;
+    color: #263445;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 40px;
+    border: 1px solid #dce4eb;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+.professional-cv h1 {
+    color: #12304a;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.professional-cv h2 {
+    color: #168b82;
+    margin-top: 5px;
+}
+
+.professional-cv h3 {
+    color: #12304a;
+    border-bottom: 2px solid #168b82;
+    padding-bottom: 7px;
+    margin-top: 25px;
+}
+
+.professional-cv ul {
+    padding-left: 25px;
+}
+
+.professional-cv li {
+    margin-bottom: 7px;
+}
+
+@media print {
+    .professional-cv {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 20px;
+    }
+}
