@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BridgeWorks AI helps skilled refugees and displaced professionals discover career opportunities and navigate employment pathways.">
+    <title>BridgeWorks AI | Skills Without Borders</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">BridgeWorks AI</a>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#passport">Skills Passport</a>
+                <a href="#opportunities">Opportunities</a>
+                <a href="#credential-navigator">Credentials</a>
+                <a href="#workready-navigator">WorkReady</a>
+                <a href="#mentor-connect" onclick="document.getElementById('mentor-connect').scrollIntoView({behavior:'smooth'}); return false;">MentorConnect</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="eyebrow">SKILLS WITHOUT BORDERS</p>
+
+                    <h1>Your Talent Deserves a Future Without Borders.</h1>
+
+                    <p>
+                        BridgeWorks AI helps skilled refugees and displaced
+                        professionals showcase their abilities, navigate
+                        employment barriers and discover new opportunities.
+                    </p>
+
+                    <a href="#passport" class="btn btn-primary">
+                        Create Your Skills Passport
+                    </a>
+                </div>
+
+                <div class="hero-card">
+                    <div class="profile-icon">A</div>
+                    <h3>Meet Amina</h3>
+                    <p>Skilled Project Management Professional</p>
+
+                    <div class="skill-tag">Communication</div>
+                    <div class="skill-tag">Teamwork</div>
+                    <div class="skill-tag">Project Management</div>
+
+                    <p class="profile-message">
+                        Her skills deserve recognition and opportunity.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">THE CHALLENGE</p>
+                    <h2>Talent Should Never Be Limited by Borders</h2>
+                    <p>
+                        Skilled displaced professionals often face barriers
+                        that prevent them from using their education,
+                        experience and abilities.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>Credential Barriers</h3>
+                        <p>
+                            Qualifications and professional experience may
+                            be difficult to document or recognise in a new country.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Access to Work</h3>
+                        <p>
+                            Unclear employment requirements and limited
+                            access to information can make job searching difficult.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Limited Networks</h3>
+                        <p>
+                            Displaced professionals may lack mentors,
+                            professional contacts and local experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTIONS SECTION -->
+        <section class="section" id="solutions">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">OUR SOLUTION</p>
+                    <h2>One Platform. Multiple Career Pathways.</h2>
+                    <p>
+                        BridgeWorks AI brings career preparation,
+                        skills discovery and professional support together.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>AI Skills Passport</h3>
+                        <p>
+                            Build a profile that showcases education,
+                            professional experience and practical skills.
+                        </p>
+                        <a href="#passport">Create a Passport</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Credential Navigator</h3>
+                        <p>
+                            Explore qualification recognition and alternative
+                            evidence for professional experience.
+                        </p>
+                        <a href="#credential-navigator">Explore Credentials</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>WorkReady Navigator</h3>
+                        <p>
+                            Prepare for employment with practical
+                            documentation and career checklists.
+                        </p>
+                        <a href="#workready-navigator">Prepare for Work</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">04</span>
+                        <h3>MentorConnect</h3>
+                        <p>
+                            Discover professional mentorship and
+                            career-development support.
+                        </p>
+                        <a href="#mentor-connect">Find a Mentor</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-number">05</span>
+                        <h3>OpportunityMatch AI</h3>
+                        <p>
+                            Explore opportunities based on skills,
+                            experience and career interests.
+                        </p>
+                        <a href="#opportunities">Find Opportunities</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS PASSPORT -->
+        <section class="section passport-section" id="passport">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">AI SKILLS PASSPORT</p>
+                    <h2>Show the World What You Can Do</h2>
+                    <p>
+                        Create a professional profile that highlights
+                        your knowledge, education and experience.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <form id="passport-form" class="passport-form">
+
+                        <label for="full-name">Full name</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                        <label for="profession">Profession</label>
+                        <input
+                            type="text"
+                            id="profession"
+                            placeholder="Example: Project Manager"
+                            required
+                        >
+
+                        <label for="education">Education and qualifications</label>
+                        <input
+                            type="text"
+                            id="education"
+                            placeholder="Example: Diploma in Business Management"
+                        >
+
+                        <label for="skills">Your skills</label>
+                        <textarea
+                            id="skills"
+                            rows="4"
+                            placeholder="Example: Communication, teamwork, Excel, management"
+                            required
+                        ></textarea>
+
+                        <label for="experience">Work experience</label>
+                        <textarea
+                            id="experience"
+                            rows="4"
+                            placeholder="Describe your professional experience"
+                        ></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save My Skills Passport
+                        </button>
+
+                        <p id="form-message" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- OPPORTUNITY MATCHING -->
+        <section class="section" id="opportunities">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">OPPORTUNITYMATCH AI</p>
+                    <h2>Discover Opportunities That Match Your Skills</h2>
+                    <p>
+                        Explore sample employment opportunities and
+                        understand how your skills relate to them.
+                    </p>
+                </div>
+
+                <div id="opportunity-list" class="card-grid">
+                    <div class="opportunity-card">
+                        <h3>Project Assistant</h3>
+                        <p>Communication, organisation and teamwork.</p>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <h3>Junior Data Analyst</h3>
+                        <p>Excel, data analysis and problem-solving.</p>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <h3>Education Support Officer</h3>
+                        <p>Teaching, communication and mentoring.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAREER PATHWAYS -->
+        <section class="section" id="career-pathways">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">CAREER DEVELOPMENT</p>
+                    <h2>Your Next Career Steps</h2>
+                    <p>
+                        Turn your existing abilities into a plan
+                        for professional growth.
+                    </p>
+                </div>
+
+                <div class="pathway-list">
+                    <div class="pathway-item">
+                        <h3>Step 1: Identify Your Skills</h3>
+                        <p>Recognise your professional and transferable abilities.</p>
+                    </div>
+
+                    <div class="pathway-item">
+                        <h3>Step 2: Identify Skills Gaps</h3>
+                        <p>Discover areas where additional training may help.</p>
+                    </div>
+
+                    <div class="pathway-item">
+                        <h3>Step 3: Build Your Experience</h3>
+                        <p>Explore volunteering, projects and professional learning.</p>
+                    </div>
+
+                    <div class="pathway-item">
+                        <h3>Step 4: Explore Opportunities</h3>
+                        <p>Connect your abilities with suitable career opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREDENTIAL NAVIGATOR -->
+        <section class="section" id="credential-navigator">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">CREDENTIAL & SKILLS NAVIGATOR</p>
+                    <h2>Turn Your Experience Into Recognised Opportunities</h2>
+                    <p>
+                        Explore ways to present your qualifications,
+                        work experience and practical skills.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Your Qualification Profile</h3>
+
+                    <form id="credential-form" class="passport-form">
+
+                        <label for="qualification">
+                            What qualification do you hold?
+                        </label>
+                        <input
+                            type="text"
+                            id="qualification"
+                            placeholder="Example: Diploma in Business Management"
+                            required
+                        >
+
+                        <label for="qualification-country">
+                            Which country issued your qualification?
+                        </label>
+                        <input
+                            type="text"
+                            id="qualification-country"
+                            placeholder="Example: Kenya"
+                            required
+                        >
+
+                        <label for="target-country">
+                            Where would you like to work?
+                        </label>
+                        <input
+                            type="text"
+                            id="target-country"
+                            placeholder="Example: Germany"
+                            required
+                        >
+
+                        <label for="credential-evidence">
+                            What evidence do you have?
+                        </label>
+                        <textarea
+                            id="credential-evidence"
+                            rows="4"
+                            placeholder="Certificates, transcripts, references or work samples..."
+                        ></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Explore My Next Steps
+                        </button>
+                    </form>
+
+                    <div id="credential-results" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKREADY NAVIGATOR -->
+        <section class="section" id="workready-navigator">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">WORKREADY NAVIGATOR</p>
+                    <h2>Prepare Yourself for Employment</h2>
+                    <p>
+                        Organise your documents, prepare for applications
+                        and understand employment preparation steps.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Your Work-Readiness Checklist</h3>
+
+                    <form id="workready-form" class="passport-form">
+
+                        <label for="work-country">Target country</label>
+                        <input
+                            type="text"
+                            id="work-country"
+                            placeholder="Example: Germany"
+                            required
+                        >
+
+                        <label for="work-profession">Your profession</label>
+                        <input
+                            type="text"
+                            id="work-profession"
+                            placeholder="Example: Project Manager"
+                            required
+                        >
+
+                        <label for="work-status">Work authorisation status</label>
+                        <select id="work-status" required>
+                            <option value="">Select your status</option>
+                            <option value="I have permission to work">
+                                I have permission to work
+                            </option>
+                            <option value="I am waiting for a decision">
+                                I am waiting for a decision
+                            </option>
+                            <option value="I need information about permission">
+                                I need information about permission
+                            </option>
+                            <option value="I am not sure">
+                                I am not sure
+                            </option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">
+                            Create My Work-Readiness Plan
+                        </button>
+                    </form>
+
+                    <div id="workready-results" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENTORCONNECT -->
+        <section class="section" id="mentor-connect">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">MENTORCONNECT</p>
+                    <h2>Connect With People Who Can Help You Grow</h2>
+                    <p>
+                        Discover professional guidance, build networks
+                        and strengthen your career journey.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Find a Professional Mentor</h3>
+
+                    <form id="mentor-form" class="passport-form">
+
+                        <label for="mentor-profession">
+                            Your professional field
+                        </label>
+                        <input
+                            type="text"
+                            id="mentor-profession"
+                            placeholder="Example: Information Technology"
+                            required
+                        >
+
+                        <label for="mentor-goal">
+                            What support do you need?
+                        </label>
+                        <select id="mentor-goal" required>
+                            <option value="">Choose your goal</option>
+                            <option value="Career guidance">Career guidance</option>
+                            <option value="CV and interview preparation">
+                                CV and interview preparation
+                            </option>
+                            <option value="Professional networking">
+                                Professional networking
+                            </option>
+                            <option value="Technical skills development">
+                                Technical skills development
+                            </option>
+                            <option value="Business and entrepreneurship">
+                                Business and entrepreneurship
+                            </option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">
+                            Find My Mentor
+                        </button>
+                    </form>
+
+                    <div id="mentor-results" aria-live="polite"></div>
+                </div>
+
+                <div class="section-heading">
+                    <h3>Meet Our Sample Mentors</h3>
+                </div>
+
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>Sarah — Technology Mentor</h3>
+                        <p>
+                            Supports technology careers, digital skills
+                            and professional development.
+                        </p>
+                        <p><strong>Focus:</strong> Technical skills development</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>David — Career Mentor</h3>
+                        <p>
+                            Provides guidance on CV writing,
+                            interviews and career planning.
+                        </p>
+                        <p><strong>Focus:</strong> Career guidance</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Grace — Business Mentor</h3>
+                        <p>
+                            Helps professionals explore entrepreneurship
+                            and business opportunities.
+                        </p>
+                        <p><strong>Focus:</strong> Business and entrepreneurship</p>
+                    </div>
+                </div>
+
+                <p>
+                    These are fictional demonstration profiles.
+                    Real mentor connections are not yet available.
+                </p>
+            </div>
+        </section>
+
+        <!-- RESPONSIBLE AI -->
+        <section class="section responsible-section" id="responsible-ai">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">RESPONSIBLE AI</p>
+                    <h2>Technology With People at the Centre</h2>
+                    <p>
+                        BridgeWorks AI is designed to support people
+                        fairly, responsibly and transparently.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>Fairness</h3>
+                        <p>
+                            Focus on skills and abilities rather than
+                            nationality or displacement status.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Privacy</h3>
+                        <p>
+                            Personal information should be handled securely
+                            and with the user's consent.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Human Decisions</h3>
+                        <p>
+                            Matching scores are guidance, not hiring decisions
+                            or official qualification assessments.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Transparency</h3>
+                        <p>
+                            Users should understand how recommendations
+                            are generated and where limitations exist.
+                        </p>
+                    </div>
+                </div>
+
+                <p>
+                    BridgeWorks AI does not provide legal advice,
+                    guarantee employment or officially authenticate
+                    professional qualifications.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <h3>BridgeWorks AI</h3>
+            <p>Skills Without Borders. Opportunities Without Barriers.</p>
+            <p>Building pathways for skilled refugees and displaced professionals.</p>
+            <p>&copy; 2026 BridgeWorks AI. Prototype project.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
