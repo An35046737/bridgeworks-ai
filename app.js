@@ -1,4 +1,3 @@
-
 // ==========================================
 // BRIDGEWORKS AI
 // Main JavaScript Application
@@ -102,30 +101,37 @@ function displayProfile(profile) {
     heading.textContent = "Your Saved Skills Passport";
 
     const name = document.createElement("p");
-    name.textContent = "Name: " + profile.name;
+    name.textContent = "Name: " + (profile.name || "");
+
+    const email = document.createElement("p");
+    email.textContent = "Email: " + (profile.email || "Not provided");
+
+    const phone = document.createElement("p");
+    phone.textContent = "Phone: " + (profile.phone || "Not provided");
 
     const profession = document.createElement("p");
-    profession.textContent = "Profession: " + profile.profession;
+    profession.textContent = "Profession: " + (profile.profession || "");
 
     const education = document.createElement("p");
-    education.textContent = "Education: " + profile.education;
+    education.textContent = "Education: " + (profile.education || "");
 
     const skills = document.createElement("p");
-    skills.textContent = "Skills: " + profile.skills;
+    skills.textContent = "Skills: " + (profile.skills || "");
 
     const experience = document.createElement("p");
-    experience.textContent = "Experience: " + profile.experience;
+    experience.textContent = "Experience: " + (profile.experience || "");
 
     profileCard.append(
         heading,
         name,
+        email,
+        phone,
         profession,
         education,
         skills,
         experience
     );
 }
-
 
 // ==========================================
 // 4. IMPROVED OPPORTUNITY MATCHING ENGINE
@@ -362,13 +368,17 @@ if (passportForm) {
 
         event.preventDefault();
 
-        const profile = {
-            name: document.getElementById("full-name").value.trim(),
-            profession: document.getElementById("profession").value.trim(),
-            education: document.getElementById("education").value.trim(),
-            skills: document.getElementById("skills").value.trim(),
-            experience: document.getElementById("experience").value.trim()
-        };
+        
+const profile = {
+    name: document.getElementById("full-name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    profession: document.getElementById("profession").value.trim(),
+    education: document.getElementById("education").value.trim(),
+    skills: document.getElementById("skills").value.trim(),
+    experience: document.getElementById("experience").value.trim()
+};
+
 
         if (
             !profile.name ||
@@ -417,18 +427,21 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (profile) {
 
-        const nameField = document.getElementById("full-name");
-        const professionField = document.getElementById("profession");
-        const educationField = document.getElementById("education");
-        const skillsField = document.getElementById("skills");
-        const experienceField = document.getElementById("experience");
+       const nameField = document.getElementById("full-name");
+const emailField = document.getElementById("email");
+const phoneField = document.getElementById("phone");
+const professionField = document.getElementById("profession");
+const educationField = document.getElementById("education");
+const skillsField = document.getElementById("skills");
+const experienceField = document.getElementById("experience");
 
-        if (nameField) nameField.value = profile.name || "";
-        if (professionField) professionField.value = profile.profession || "";
-        if (educationField) educationField.value = profile.education || "";
-        if (skillsField) skillsField.value = profile.skills || "";
-        if (experienceField) experienceField.value = profile.experience || "";
-
+if (nameField) nameField.value = profile.name || "";
+if (emailField) emailField.value = profile.email || "";
+if (phoneField) phoneField.value = profile.phone || "";
+if (professionField) professionField.value = profile.profession || "";
+if (educationField) educationField.value = profile.education || "";
+if (skillsField) skillsField.value = profile.skills || "";
+if (experienceField) experienceField.value = profile.experience || "";
         displayProfile(profile);
 
         const userSkills = (profile.skills || "")
@@ -740,9 +753,14 @@ if (generateCVButton) {
         profession.textContent = profile.profession;
 
         const contactNote = document.createElement("p");
-        contactNote.textContent =
-            "Professional profile generated with BridgeWorks AI";
 
+const contactDetails = [
+    profile.email,
+    profile.phone
+].filter(Boolean).join(" | ");
+
+contactNote.textContent =
+    contactDetails || "Contact details not provided.";
         const summaryHeading = document.createElement("h3");
         summaryHeading.textContent = "Professional Summary";
 
